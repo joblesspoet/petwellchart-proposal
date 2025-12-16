@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetWellChart MVP - Design Flow & Requirements</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D5F5D;
+            --primary-light: #4A8280;
+            --secondary: #E8956F;
+            --accent: #F4D58D;
+            --bg-cream: #FAF7F2;
+            --bg-light: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-medium: #4A4A4A;
+            --text-light: #7A7A7A;
+            --border: #E0DDD7;
+            --shadow: rgba(45, 95, 93, 0.08);
+            --gradient: linear-gradient(135deg, #2D5F5D 0%, #4A8280 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: var(--gradient);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 40px 40px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            color: var(--primary-light);
+            margin: 1.5rem 0 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--bg-cream);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .user-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .flow-step {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            padding: 2rem;
+            background: var(--bg-cream);
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+            position: relative;
+        }
+
+        .flow-number {
+            min-width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .flow-content h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .flow-screens {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .screen-tag {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tech-item {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .tech-item:hover .tech-name {
+            color: white;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-purpose {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .tech-item:hover .tech-purpose {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        ul li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+            color: var(--text-medium);
+        }
+
+        ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .timeline {
+            background: var(--bg-cream);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-phase {
+            min-width: 120px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .timeline-content strong {
+            color: var(--primary-light);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section {
+            background: var(--gradient);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            color: white;
+            border: none;
+            padding-bottom: 0;
+        }
+
+        .cta-section h2::after {
+            display: none;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(232, 149, 111, 0.1) 0%, rgba(244, 213, 141, 0.1) 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .highlight-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 2rem 1.5rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-step {
+                flex-direction: column;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .mockup-placeholder {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--text-light);
+        }
+
+        .mockup-placeholder::before {
+            content: '📱';
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-medium);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-cream);
+        }
+
+        .priority-high {
+            background: var(--secondary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .priority-medium {
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>PetWellChart MVP</h1>
+            <p class="subtitle">Complete Design Flow & Technical Requirements</p>
+            <div class="badge">Healthcare-Adjacent Mobile Application</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Executive Summary -->
+        <div class="section">
+            <h2>Executive Summary</h2>
+            <p>PetWellChart addresses a critical gap in veterinary care: fragmented pet medical records that become inaccessible during emergencies and after-hours visits. This MVP delivers a secure, intuitive mobile platform that puts comprehensive pet health information at owners' fingertips when it matters most.</p>
+            
+            <div class="highlight-box">
+                <strong>Core Value Proposition</strong>
+                <p>Enable pet owners to access complete medical histories instantly during emergency visits, reducing diagnostic delays and improving care coordination across multiple veterinary providers.</p>
+            </div>
+
+            <h3>Key Success Metrics for MVP</h3>
+            <ul>
+                <li>Record retrieval time under 5 seconds during emergencies</li>
+                <li>Complete medical record upload within 3 minutes</li>
+                <li>90%+ user satisfaction with core features</li>
+                <li>Zero data security incidents</li>
+            </ul>
+        </div>
+
+        <!-- Core Features -->
+        <div class="section">
+            <h2>MVP Core Features</h2>
+            <p>Based on your requirements, here are the essential features for the MVP that deliver maximum value with minimal complexity:</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐾</div>
+                    <div class="feature-title">Pet Profile Management</div>
+                    <div class="feature-desc">Create and manage multiple pet profiles with essential information: name, species, breed, age, weight, photos, and microchip details.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">Medical Records Storage</div>
+                    <div class="feature-desc">Securely upload and organize veterinary records, lab results, X-rays, prescriptions, and treatment notes with OCR text extraction.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <div class="feature-title">Medication Tracking</div>
+                    <div class="feature-desc">Log current medications with dosage, frequency, and refill reminders. Track administration history and set alerts.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💉</div>
+                    <div class="feature-title">Vaccination Records</div>
+                    <div class="feature-desc">Store vaccination history with dates, types, and next due dates. Get proactive reminders before vaccinations expire.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🩺</div>
+                    <div class="feature-title">Symptom Logger</div>
+                    <div class="feature-desc">Quick-entry symptom tracking with timestamps, severity ratings, photos, and notes for accurate communication with vets.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Weight & Growth Tracking</div>
+                    <div class="feature-desc">Monitor weight trends over time with visual charts. Set weight goals and track progress for health management.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🍖</div>
+                    <div class="feature-title">Diet Management</div>
+                    <div class="feature-desc">Record food brands, portions, feeding schedules, and dietary restrictions. Track changes and food sensitivities.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <div class="feature-title">Vet Appointment History</div>
+                    <div class="feature-desc">Maintain a complete log of veterinary visits with dates, clinics, reasons, diagnoses, and follow-up recommendations.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Insurance Information</div>
+                    <div class="feature-desc">Store pet insurance details, policy numbers, coverage information, and claim history for quick reference.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <div class="feature-title">Emergency Access Mode</div>
+                    <div class="feature-desc">One-tap access to critical information: current medications, allergies, recent treatments, and emergency contact details.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <div class="feature-title">Record Sharing</div>
+                    <div class="feature-desc">Generate secure, time-limited PDFs or shareable links to provide vets with complete medical histories instantly.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <div class="feature-title">Smart Reminders</div>
+                    <div class="feature-desc">Configurable push notifications for medications, appointments, vaccination due dates, and regular check-ups.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Flow Design -->
+        <div class="section">
+            <h2>Complete User Flow Design</h2>
+            <p>This comprehensive flow maps every key interaction from first launch to daily usage, optimized for emergency scenarios.</p>
+
+            <div class="user-flow">
+                <div class="flow-step">
+                    <div class="flow-number">01</div>
+                    <div class="flow-content">
+                        <h4>Onboarding & Registration</h4>
+                        <p>First-time user experience focusing on quick setup and immediate value demonstration.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Splash Screen</span>
+                            <span class="screen-tag">Value Proposition</span>
+                            <span class="screen-tag">Sign Up / Login</span>
+                            <span class="screen-tag">Biometric Setup</span>
+                            <span class="screen-tag">Permissions Request</span>
+                        </div>
+                        <p><strong>Key Actions:</strong></p>
+                        <ul>
+                            <li>Email/password or social authentication (Google, Apple)</li>
+                            <li>Optional biometric authentication (Face ID, Touch ID)</li>
+                            <li>Request camera, photo library, and notification permissions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">02</div>
+                    <div class="flow-content">
+                        <h4>Pet Profile Creation</h4>
+                        <p>Guided pet profile setup with progressive disclosure - collect essential info first, details later.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Add Pet Welcome</span>
+                            <span class="screen-tag">Basic Info Form</span>
+                            <span class="screen-tag">Photo Upload</span>
+                            <span class="screen-tag">Medical Details (Optional)</span>
+                            <span class="screen-tag">Profile Complete</span>
+                        </div>
+                        <p><strong>Required Fields:</strong> Name, species, breed, date of birth/age, sex, weight</p>
+                        <p><strong>Optional Fields:</strong> Microchip number, primary vet, special conditions, allergies</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">03</div>
+                    <div class="flow-content">
+                        <h4>Home Dashboard</h4>
+                        <p>Central hub with quick access to all pet profiles and critical features. Emergency-first design.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Dashboard Home</span>
+                            <span class="screen-tag">Pet Selector</span>
+                            <span class="screen-tag">Quick Actions Menu</span>
+                            <span class="screen-tag">Recent Activity</span>
+                        </div>
+                        <p><strong>Dashboard Elements:</strong></p>
+                        <ul>
+                            <li>Pet carousel with quick switcher</li>
+                            <li>Prominent "Emergency Access" button</li>
+                            <li>Upcoming reminders and alerts</li>
+                            <li>Quick action buttons (Add Record, Log Symptom, etc.)</li>
+                            <li>Recent activities timeline</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">04</div>
+                    <div class="flow-content">
+                        <h4>Medical Records Management</h4>
+                        <p>Upload, organize, and search medical documents with smart categorization.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Records Library</span>
+                            <span class="screen-tag">Add Record Flow</span>
+                            <span class="screen-tag">Document Scanner</span>
+                            <span class="screen-tag">Record Details</span>
+                            <span class="screen-tag">Search & Filter</span>
+                        </div>
+                        <p><strong>Upload Options:</strong></p>
+                        <ul>
+                            <li>Camera capture with auto-crop and enhancement</li>
+                            <li>Photo library selection (single/multiple)</li>
+                            <li>File import (PDF, images)</li>
+                            <li>OCR text extraction for searchability</li>
+                        </ul>
+                        <p><strong>Organization:</strong> Auto-categorization (lab results, prescriptions, X-rays, surgery records), date sorting, tag system, search by text content</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">05</div>
+                    <div class="flow-content">
+                        <h4>Medication Tracking</h4>
+                        <p>Comprehensive medication management with reminders and administration logging.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Medications List</span>
+                            <span class="screen-tag">Add Medication</span>
+                            <span class="screen-tag">Dosage Schedule</span>
+                            <span class="screen-tag">Log Administration</span>
+                            <span class="screen-tag">Medication History</span>
+                        </div>
+                        <p><strong>Features:</strong></p>
+                        <ul>
+                            <li>Medication name, dosage, frequency, start/end dates</li>
+                            <li>Photo of medication bottle/packaging</li>
+                            <li>Custom reminder schedules with push notifications</li>
+                            <li>Quick "Mark as Given" action from notification</li>
+                            <li>Missed dose tracking and alerts</li>
+                            <li>Refill reminders based on supply duration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">06</div>
+                    <div class="flow-content">
+                        <h4>Vaccination Tracking</h4>
+                        <p>Maintain vaccination history and get proactive renewal reminders.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Vaccine Timeline</span>
+                            <span class="screen-tag">Add Vaccination</span>
+                            <span class="screen-tag">Vaccine Details</span>
+                            <span class="screen-tag">Due Date Alerts</span>
+                        </div>
+                        <p><strong>Tracked Information:</strong> Vaccine type, date administered, administering vet/clinic, batch number, next due date, certificate upload</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">07</div>
+                    <div class="flow-content">
+                        <h4>Symptom Logging</h4>
+                        <p>Quick, structured symptom entry optimized for emergency communication.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Log Symptom</span>
+                            <span class="screen-tag">Symptom Categories</span>
+                            <span class="screen-tag">Severity Rating</span>
+                            <span class="screen-tag">Photo/Video Upload</span>
+                            <span class="screen-tag">Symptom Timeline</span>
+                        </div>
+                        <p><strong>Entry Method:</strong></p>
+                        <ul>
+                            <li>Predefined symptom categories for speed</li>
+                            <li>Severity scale (1-10 or Mild/Moderate/Severe)</li>
+                            <li>Photo/video attachment capability</li>
+                            <li>Free-text notes field</li>
+                            <li>Automatic timestamp</li>
+                            <li>Timeline view showing symptom progression</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">08</div>
+                    <div class="flow-content">
+                        <h4>Weight & Growth Tracking</h4>
+                        <p>Visual weight monitoring with trend analysis and goal setting.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Weight Dashboard</span>
+                            <span class="screen-tag">Add Weight Entry</span>
+                            <span class="screen-tag">Growth Chart</span>
+                            <span class="screen-tag">Weight Goals</span>
+                        </div>
+                        <p><strong>Features:</strong> Simple weight entry with date, interactive line chart showing weight over time, weight change calculations, ideal weight range indicators</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">09</div>
+                    <div class="flow-content">
+                        <h4>Diet Management</h4>
+                        <p>Track food, portions, and dietary restrictions for health management.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Diet Profile</span>
+                            <span class="screen-tag">Current Food</span>
+                            <span class="screen-tag">Feeding Schedule</span>
+                            <span class="screen-tag">Diet History</span>
+                        </div>
+                        <p><strong>Tracked Items:</strong> Food brand and type, portion sizes, feeding times, treats and supplements, allergies and restrictions, diet change history</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">10</div>
+                    <div class="flow-content">
+                        <h4>Vet Appointment Management</h4>
+                        <p>Complete appointment history with visit summaries and follow-up tracking.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Appointments List</span>
+                            <span class="screen-tag">Add Appointment</span>
+                            <span class="screen-tag">Visit Details</span>
+                            <span class="screen-tag">Follow-up Reminders</span>
+                        </div>
+                        <p><strong>Appointment Data:</strong> Clinic name and contact info, date and time, reason for visit, veterinarian name, diagnosis and treatment notes, follow-up recommendations, associated documents</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">11</div>
+                    <div class="flow-content">
+                        <h4>Insurance Information</h4>
+                        <p>Centralized insurance policy storage for quick reference during visits.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Insurance Dashboard</span>
+                            <span class="screen-tag">Policy Details</span>
+                            <span class="screen-tag">Coverage Info</span>
+                            <span class="screen-tag">Claim Tracking</span>
+                        </div>
+                        <p><strong>Stored Information:</strong> Insurance provider, policy number, coverage details, claim history, policy documents, provider contact info</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">12</div>
+                    <div class="flow-content">
+                        <h4>Emergency Access Mode</h4>
+                        <p>Critical feature: one-tap access to life-saving information during emergencies.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Emergency Button</span>
+                            <span class="screen-tag">Critical Info Screen</span>
+                            <span class="screen-tag">Quick Share Options</span>
+                        </div>
+                        <p><strong>Instant Display:</strong></p>
+                        <ul>
+                            <li>Current medications and dosages</li>
+                            <li>Known allergies and adverse reactions</li>
+                            <li>Recent symptoms and treatments</li>
+                            <li>Primary vet contact info</li>
+                            <li>Insurance details</li>
+                            <li>Owner emergency contact</li>
+                            <li>One-button share to vet option</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">13</div>
+                    <div class="flow-content">
+                        <h4>Record Sharing</h4>
+                        <p>Secure, HIPAA-compliant sharing of medical records with veterinary professionals.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Share Options</span>
+                            <span class="screen-tag">Select Records</span>
+                            <span class="screen-tag">PDF Generation</span>
+                            <span class="screen-tag">Secure Link</span>
+                            <span class="screen-tag">Share Confirmation</span>
+                        </div>
+                        <p><strong>Sharing Methods:</strong></p>
+                        <ul>
+                            <li>Generate PDF summary (complete or selective records)</li>
+                            <li>Create time-limited secure link (24-hour access)</li>
+                            <li>Email directly to vet clinic</li>
+                            <li>QR code for quick scanning at clinic</li>
+                            <li>Track when records were accessed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">14</div>
+                    <div class="flow-content">
+                        <h4>Notifications & Reminders</h4>
+                        <p>Smart, configurable notification system to ensure nothing is missed.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Notification Center</span>
+                            <span class="screen-tag">Reminder Settings</span>
+                            <span class="screen-tag">Push Notifications</span>
+                        </div>
+                        <p><strong>Notification Types:</strong></p>
+                        <ul>
+                            <li>Medication reminders (with snooze and mark complete)</li>
+                            <li>Vaccination due dates (30, 14, 7 days before)</li>
+                            <li>Appointment reminders</li>
+                            <li>Weight check reminders</li>
+                            <li>Missed medication alerts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-number">15</div>
+                    <div class="flow-content">
+                        <h4>Settings & Profile Management</h4>
+                        <p>User preferences, security settings, and account management.</p>
+                        <div class="flow-screens">
+                            <span class="screen-tag">Settings Menu</span>
+                            <span class="screen-tag">Account Settings</span>
+                            <span class="screen-tag">Security & Privacy</span>
+                            <span class="screen-tag">Preferences</span>
+                        </div>
+                        <p><strong>Settings Categories:</strong> Account info, notification preferences, biometric authentication, data backup, export all data, privacy policy, terms of service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Architecture -->
+        <div class="section">
+            <h2>Recommended Technical Architecture</h2>
+            
+            <h3>Technology Stack Recommendation</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-name">React Native</div>
+                    <div class="tech-purpose">Cross-platform mobile development</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">TypeScript</div>
+                    <div class="tech-purpose">Type safety & code quality</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Expo</div>
+                    <div class="tech-purpose">Development tooling & OTA updates</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Node.js + Express</div>
+                    <div class="tech-purpose">Backend API server</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">PostgreSQL</div>
+                    <div class="tech-purpose">Primary database</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">AWS S3</div>
+                    <div class="tech-purpose">Document storage</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">Firebase Auth</div>
+                    <div class="tech-purpose">Authentication service</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">AWS Lambda</div>
+                    <div class="tech-purpose">Serverless functions (OCR, PDF)</div>
+                </div>
+            </div>
+
+            <h3>Security & Compliance</h3>
+            <p>Healthcare-adjacent applications require robust security measures:</p>
+            <ul>
+                <li><strong>Data Encryption:</strong> AES-256 encryption at rest, TLS 1.3 in transit</li>
+                <li><strong>Authentication:</strong> Multi-factor authentication, biometric support, session management</li>
+                <li><strong>Access Control:</strong> Role-based permissions, secure record sharing with expiration</li>
+                <li><strong>Audit Logging:</strong> Track all access to medical records</li>
+                <li><strong>Data Privacy:</strong> GDPR compliance, user data export/deletion capabilities</li>
+                <li><strong>Backup & Recovery:</strong> Automated daily backups, disaster recovery plan</li>
+            </ul>
+
+            <h3>Backend Services Architecture</h3>
+            <ul>
+                <li><strong>RESTful API:</strong> Clean, versioned API endpoints for all operations</li>
+                <li><strong>Document Processing:</strong> OCR service for text extraction from uploaded documents</li>
+                <li><strong>Push Notifications:</strong> Firebase Cloud Messaging for cross-platform notifications</li>
+                <li><strong>PDF Generation:</strong> Server-side PDF creation for record sharing</li>
+                <li><strong>Image Processing:</strong> Compression and optimization for uploaded photos</li>
+                <li><strong>Scheduled Jobs:</strong> Reminder notifications, data cleanup, backup processes</li>
+            </ul>
+        </div>
+
+        <!-- MVP Feature Priority -->
+        <div class="section">
+            <h2>MVP Feature Prioritization</h2>
+            <p>Phased approach to deliver core value quickly while maintaining quality:</p>
+
+            <h3>Phase 1: Core Infrastructure (Week 1-2)</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Priority</th>
+                    <th>Rationale</th>
+                </tr>
+                <tr>
+                    <td>User authentication & registration</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Foundation for secure access</td>
+                </tr>
+                <tr>
+                    <td>Pet profile creation & management</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Core entity of the app</td>
+                </tr>
+                <tr>
+                    <td>Basic home dashboard</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Navigation hub</td>
+                </tr>
+            </table>
+
+            <h3>Phase 2: Medical Records (Week 3-4)</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Priority</th>
+                    <th>Rationale</th>
+                </tr>
+                <tr>
+                    <td>Document upload & storage</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Primary use case</td>
+                </tr>
+                <tr>
+                    <td>Record categorization & organization</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Usability requirement</td>
+                </tr>
+                <tr>
+                    <td>OCR text extraction</td>
+                    <td><span class="priority-medium">High</span></td>
+                    <td>Enhances searchability</td>
+                </tr>
+                <tr>
+                    <td>Emergency access mode</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Key differentiator</td>
+                </tr>
+            </table>
+
+            <h3>Phase 3: Health Tracking (Week 5-6)</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Priority</th>
+                    <th>Rationale</th>
+                </tr>
+                <tr>
+                    <td>Medication tracking & reminders</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>High-value daily use feature</td>
+                </tr>
+                <tr>
+                    <td>Vaccination records</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Essential medical history</td>
+                </tr>
+                <tr>
+                    <td>Symptom logging</td>
+                    <td><span class="priority-medium">High</span></td>
+                    <td>Supports vet communication</td>
+                </tr>
+                <tr>
+                    <td>Weight tracking</td>
+                    <td><span class="priority-medium">High</span></td>
+                    <td>Common health metric</td>
+                </tr>
+            </table>
+
+            <h3>Phase 4: Sharing & Integration (Week 7-8)</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Priority</th>
+                    <th>Rationale</th>
+                </tr>
+                <tr>
+                    <td>Record sharing (PDF/link)</td>
+                    <td><span class="priority-high">Critical</span></td>
+                    <td>Core emergency use case</td>
+                </tr>
+                <tr>
+                    <td>Push notifications</td>
+                    <td><span class="priority-medium">High</span></td>
+                    <td>Engagement driver</td>
+                </tr>
+                <tr>
+                    <td>Appointment history</td>
+                    <td><span class="priority-medium">Medium</span></td>
+                    <td>Nice-to-have context</td>
+                </tr>
+                <tr>
+                    <td>Insurance information</td>
+                    <td><span class="priority-medium">Medium</span></td>
+                    <td>Administrative convenience</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Development Timeline -->
+        <div class="section">
+            <h2>Estimated Development Timeline</h2>
+            <p>8-10 week MVP development cycle with weekly milestones and deliverables:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-phase">Week 1-2</div>
+                    <div class="timeline-content">
+                        <strong>Foundation & Setup</strong>
+                        <p>Project setup, architecture finalization, design system creation, authentication implementation, pet profile management, basic navigation structure.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-phase">Week 3-4</div>
+                    <div class="timeline-content">
+                        <strong>Medical Records Core</strong>
+                        <p>Document upload and storage, record categorization, camera integration, OCR implementation, emergency access mode, record viewing and organization.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-phase">Week 5-6</div>
+                    <div class="timeline-content">
+                        <strong>Health Tracking Features</strong>
+                        <p>Medication management, vaccination tracking, symptom logging, weight tracking with charts, diet management, reminder system foundation.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-phase">Week 7-8</div>
+                    <div class="timeline-content">
+                        <strong>Sharing & Polish</strong>
+                        <p>Record sharing (PDF generation, secure links), push notifications integration, appointment and insurance sections, settings and preferences, security hardening.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-phase">Week 9-10</div>
+                    <div class="timeline-content">
+                        <strong>Testing & Launch Prep</strong>
+                        <p>Comprehensive testing (unit, integration, E2E), beta user testing, bug fixes and optimization, App Store/Play Store preparation, documentation, soft launch preparation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Metrics -->
+        <div class="section">
+            <h2>Success Metrics & Validation</h2>
+            
+            <h3>Technical Metrics</h3>
+            <ul>
+                <li>App load time under 2 seconds</li>
+                <li>Document upload success rate > 99%</li>
+                <li>OCR accuracy > 90%</li>
+                <li>Crash-free rate > 99.5%</li>
+                <li>API response time < 500ms</li>
+            </ul>
+
+            <h3>User Experience Metrics</h3>
+            <ul>
+                <li>Onboarding completion rate > 80%</li>
+                <li>Time to first document upload < 3 minutes</li>
+                <li>Daily active user retention > 40% (week 1)</li>
+                <li>Feature adoption rate > 60% (medication, vaccines)</li>
+                <li>User satisfaction score > 4.5/5</li>
+            </ul>
+
+            <h3>Business Metrics</h3>
+            <ul>
+                <li>User acquisition cost</li>
+                <li>User lifetime value</li>
+                <li>Churn rate < 10% monthly</li>
+                <li>Referral rate (NPS score)</li>
+                <li>Support ticket volume per active user</li>
+            </ul>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="section">
+            <h2>Next Steps & Deliverables</h2>
+            
+            <h3>Immediate Next Steps</h3>
+            <ol style="list-style: decimal; padding-left: 2rem;">
+                <li><strong>Design Workshop:</strong> Review this document, refine requirements, finalize feature scope</li>
+                <li><strong>Visual Design Phase:</strong> Create high-fidelity mockups for all screens</li>
+                <li><strong>Technical Specification:</strong> Detailed API documentation, data models, integration requirements</li>
+                <li><strong>Development Kickoff:</strong> Sprint planning, resource allocation, communication protocols</li>
+            </ol>
+
+            <h3>What I'll Deliver</h3>
+            <ul>
+                <li>Complete UI/UX design in Figma with interactive prototypes</li>
+                <li>Detailed technical architecture documentation</li>
+                <li>API specification and data model diagrams</li>
+                <li>Development roadmap with weekly milestones</li>
+                <li>Testing strategy and QA checklist</li>
+                <li>Security and compliance documentation</li>
+                <li>Deployment and maintenance plan</li>
+            </ul>
+
+            <h3>Questions to Discuss</h3>
+            <ul>
+                <li>Are there specific veterinary practice integrations you'd like in future phases?</li>
+                <li>Should we include a web dashboard for pet owners, or mobile-only for MVP?</li>
+                <li>Do you have existing partnerships with insurance providers for data integration?</li>
+                <li>What's your target launch date and marketing strategy?</li>
+                <li>Are there specific compliance requirements beyond standard data privacy?</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>Let's Build PetWellChart Together</h2>
+            <p>This proposal represents a comprehensive, well-scoped MVP that addresses your core value proposition: giving pet owners instant access to medical records during emergencies while providing everyday health management tools.</p>
+            <p><strong>Ready to take the next step?</strong> Let's schedule a call to discuss this proposal, refine the scope, and kick off the design phase.</p>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .flow-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
